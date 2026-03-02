@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - FinWell{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h2"><i class="fas fa-chart-pie me-2"></i>Financial Analytics</h1>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Expense Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <div id="pie-chart"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Expense Insights</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6 class="text-muted">Largest Expense Category</h6>
+                        <p class="fw-bold">Rent/Mortgage</p>
+                        <div class="progress mb-2">
+                            <div class="progress-bar bg-primary" style="width: 35%"></div>
+                        </div>
+                        <small class="text-muted">35% of total expenses</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="text-muted">Discretionary Spending</h6>
+                        <p class="fw-bold">Entertainment & Eating Out</p>
+                        <div class="progress mb-2">
+                            <div class="progress-bar bg-warning" style="width: 20%"></div>
+                        </div>
+                        <small class="text-muted">20% of total expenses</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6 class="text-muted">Essential Expenses</h6>
+                        <p class="fw-bold">Groceries & Utilities</p>
+                        <div class="progress mb-2">
+                            <div class="progress-bar bg-success" style="width: 25%"></div>
+                        </div>
+                        <small class="text-muted">25% of total expenses</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Quick Tips</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-arrow-down text-success me-2"></i>
+                            Consider reducing discretionary spending
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-chart-line text-primary me-2"></i>
+                            Track your spending trends monthly
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-target text-warning me-2"></i>
+                            Set specific savings goals
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-calendar text-info me-2"></i>
+                            Review expenses weekly
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Render the pie chart
+var pieData = {{ pie_chart|safe }};
+Plotly.newPlot('pie-chart', pieData.data, pieData.layout, {responsive: true});
+</script>
+{% endblock %}

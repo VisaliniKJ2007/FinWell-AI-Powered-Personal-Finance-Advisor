@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - FinWell{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-primary text-white border-0">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="h2 mb-2">Welcome back, {{ current_user.username }}!</h1>
+                            <p class="mb-0">Here's your financial overview and AI-powered insights</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <i class="fas fa-chart-line fa-3x opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-rupee-sign fa-2x text-primary mb-2"></i>
+                    <h4 class="fw-bold">{{ "₹{:,.0f}".format(current_user.income or 0) }}</h4>
+                    <p class="text-muted mb-0">Monthly Income</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-shopping-cart fa-2x text-danger mb-2"></i>
+                    <h4 class="fw-bold">{{ "₹{:,.0f}".format(total_expenses) }}</h4>
+                    <p class="text-muted mb-0">Total Expenses</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-piggy-bank fa-2x text-success mb-2"></i>
+                    <h4 class="fw-bold">{{ "₹{:,.0f}".format((current_user.income or 0) - total_expenses) }}</h4>
+                    <p class="text-muted mb-0">Current Savings</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-percentage fa-2x text-warning mb-2"></i>
+                    <h4 class="fw-bold">{{ "{:.1f}%".format((total_expenses / (current_user.income or 1)) * 100) }}</h4>
+                    <p class="text-muted mb-0">Expense Ratio</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Predictions -->
+    {% if predictions %}
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-brain me-2"></i>AI Savings Prediction</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center">
+                        <h3 class="text-success fw-bold">{{ "₹{:,.0f}".format(predictions.potential_savings or 0) }}</h3>
+                        <p class="text-muted">Potential monthly savings based on your profile</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Overspending Risk</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center">
+                        <h3 class="fw-bold {% if predictions.overspending_prob > 0.7 %}text-danger{% elif predictions.overspending_prob > 0.4 %}text-warning{% else %}text-success{% endif %}">
+                            {{ "{:.1f}%".format((predictions.overspending_prob or 0) * 100) }}
+                        </h3>
+                        <p class="text-muted">Risk of overspending this month</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Recent Financial Records -->
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Financial Records</h5>
+                        <a href="{{ url_for('profile') }}" class="btn btn-primary btn-sm">
+                            <i class="fas fa-plus me-1"></i>Add Record
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if financial_records %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Total Expenses</th>
+                                        <th>Savings %</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for record in financial_records[-5:] %}
+                                    <tr>
+                                        <td>{{ record.created_at.strftime('%Y-%m-%d') }}</td>
+                                        <td>₹{{ "{:,.0f}".format((record.rent or 0) + (record.loan_repayment or 0) + (record.insurance or 0) + (record.groceries or 0) + (record.transport or 0) + (record.eating_out or 0) + (record.entertainment or 0) + (record.utilities or 0) + (record.healthcare or 0) + (record.education or 0) + (record.miscellaneous or 0)) }}</td>
+                                        <td>{{ "{:.1f}%".format(record.desired_savings_percentage or 0) }}</td>
+                                        <td>
+                                            <a href="{{ url_for('analytics') }}" class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-chart-bar fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No financial records yet</h5>
+                            <p class="text-muted">Start by adding your financial information</p>
+                            <a href="{{ url_for('profile') }}" class="btn btn-primary">
+                                <i class="fas fa-plus me-2"></i>Add Financial Profile
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-tachometer-alt me-2"></i>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('profile') }}" class="btn btn-outline-primary">
+                            <i class="fas fa-user me-2"></i>Update Profile
+                        </a>
+                        <a href="{{ url_for('analytics') }}" class="btn btn-outline-success">
+                            <i class="fas fa-chart-pie me-2"></i>View Analytics
+                        </a>
+                        <a href="{{ url_for('recommendations') }}" class="btn btn-outline-warning">
+                            <i class="fas fa-lightbulb me-2"></i>Get Recommendations
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Financial Health</h5>
+                </div>
+                <div class="card-body">
+                    {% if current_user.income %}
+                        {% set expense_ratio = (total_expenses / current_user.income) * 100 %}
+                        {% if expense_ratio < 50 %}
+                            <div class="alert alert-success">
+                                <i class="fas fa-check-circle me-2"></i>
+                                <strong>Excellent!</strong> Your expense ratio is healthy.
+                            </div>
+                        {% elif expense_ratio < 80 %}
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <strong>Good</strong> but consider optimizing expenses.
+                            </div>
+                        {% else %}
+                            <div class="alert alert-danger">
+                                <i class="fas fa-exclamation-circle me-2"></i>
+                                <strong>Attention!</strong> Your expenses are quite high.
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Complete your profile to get personalized insights.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+</style>
+{% endblock %}

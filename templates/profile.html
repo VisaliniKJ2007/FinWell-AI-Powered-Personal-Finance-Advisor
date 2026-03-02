@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+
+{% block title %}Financial Profile - FinWell{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h2"><i class="fas fa-user me-2"></i>Financial Profile</h1>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-edit me-2"></i>Update Your Financial Information</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <!-- Personal Information -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary fw-bold mb-3">
+                                    <i class="fas fa-user me-2"></i>Personal Information
+                                </h6>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.income.label(class="form-label") }}
+                                {{ form.income(class="form-control") }}
+                                {% if form.income.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.income.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.age.label(class="form-label") }}
+                                {{ form.age(class="form-control") }}
+                                {% if form.age.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.age.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.dependents.label(class="form-label") }}
+                                {{ form.dependents(class="form-control") }}
+                                {% if form.dependents.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.dependents.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.occupation.label(class="form-label") }}
+                                {{ form.occupation(class="form-control") }}
+                                {% if form.occupation.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.occupation.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                {{ form.city_tier.label(class="form-label") }}
+                                {{ form.city_tier(class="form-control") }}
+                                {% if form.city_tier.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.city_tier.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.desired_savings_percentage.label(class="form-label") }}
+                                {{ form.desired_savings_percentage(class="form-control") }}
+                                {% if form.desired_savings_percentage.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.desired_savings_percentage.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Expense Categories -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6 class="text-primary fw-bold mb-3">
+                                    <i class="fas fa-list me-2"></i>Monthly Expenses
+                                </h6>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.rent.label(class="form-label") }}
+                                {{ form.rent(class="form-control") }}
+                                {% if form.rent.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.rent.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.loan_repayment.label(class="form-label") }}
+                                {{ form.loan_repayment(class="form-control") }}
+                                {% if form.loan_repayment.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.loan_repayment.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.insurance.label(class="form-label") }}
+                                {{ form.insurance(class="form-control") }}
+                                {% if form.insurance.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.insurance.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.groceries.label(class="form-label") }}
+                                {{ form.groceries(class="form-control") }}
+                                {% if form.groceries.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.groceries.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.transport.label(class="form-label") }}
+                                {{ form.transport(class="form-control") }}
+                                {% if form.transport.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.transport.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.eating_out.label(class="form-label") }}
+                                {{ form.eating_out(class="form-control") }}
+                                {% if form.eating_out.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.eating_out.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                {{ form.entertainment.label(class="form-label") }}
+                                {{ form.entertainment(class="form-control") }}
+                                {% if form.entertainment.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.entertainment.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.utilities.label(class="form-label") }}
+                                {{ form.utilities(class="form-control") }}
+                                {% if form.utilities.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.utilities.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                {{ form.healthcare.label(class="form-label") }}
+                                {{ form.healthcare(class="form-control") }}
+                                {% if form.healthcare.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.healthcare.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.education.label(class="form-label") }}
+                                {{ form.education(class="form-control") }}
+                                {% if form.education.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.education.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                {{ form.miscellaneous.label(class="form-label") }}
+                                {{ form.miscellaneous(class="form-control") }}
+                                {% if form.miscellaneous.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {% for error in form.miscellaneous.errors %}{{ error }}{% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            {{ form.submit(class="btn btn-primary btn-lg") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Tips</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            Be accurate with your income and expenses
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            Include all recurring monthly expenses
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            Set realistic savings goals
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>
+                            Update your profile regularly
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-calculator me-2"></i>Quick Calculator</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Monthly Income</label>
+                        <input type="number" class="form-control" id="income-calc" placeholder="Enter income">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Total Expenses</label>
+                        <input type="number" class="form-control" id="expenses-calc" placeholder="Enter expenses">
+                    </div>
+                    <button class="btn btn-outline-primary w-100" onclick="calculateSavings()">
+                        Calculate Savings
+                    </button>
+                    <div id="calc-result" class="mt-3 text-center"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function calculateSavings() {
+    const income = parseFloat(document.getElementById('income-calc').value) || 0;
+    const expenses = parseFloat(document.getElementById('expenses-calc').value) || 0;
+    const savings = income - expenses;
+    const savingsPercentage = income > 0 ? (savings / income) * 100 : 0;
+    
+    const resultDiv = document.getElementById('calc-result');
+    
+    if (income === 0 && expenses === 0) {
+        resultDiv.innerHTML = '<p class="text-muted">Enter values to calculate</p>';
+        return;
+    }
+    
+    let resultHtml = `
+        <div class="alert ${savings >= 0 ? 'alert-success' : 'alert-danger'}">
+            <strong>Monthly Savings: ₹${savings.toLocaleString()}</strong><br>
+            <small>Savings Rate: ${savingsPercentage.toFixed(1)}%</small>
+        </div>
+    `;
+    
+    if (savingsPercentage < 10) {
+        resultHtml += '<p class="text-warning small">Consider reducing expenses to improve savings</p>';
+    } else if (savingsPercentage > 30) {
+        resultHtml += '<p class="text-success small">Excellent savings rate!</p>';
+    }
+    
+    resultDiv.innerHTML = resultHtml;
+}
+</script>
+{% endblock %}
